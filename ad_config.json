@@ -1,0 +1,21 @@
+{
+  "enabled": true,
+  "placements": {
+    "highlights": {
+      "enabled": true,
+      "label": "Sponsored",
+      "adUrl": "https://your-cdn.com/highlights-ad.gif",
+      "clickUrl": "https://your-offer.com",
+      "heightDp": 160,
+      "capSeconds": 60
+    },
+    "tips": {
+      "enabled": true,
+      "label": "Sponsored",
+      "adUrl": "https://your-cdn.com/tips-ad.gif",
+      "clickUrl": "https://your-offer.com",
+      "heightDp": 160,
+      "capSeconds": 60
+    }
+  }
+}
