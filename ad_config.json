@@ -3,19 +3,35 @@
   "placements": {
     "highlights": {
       "enabled": true,
-      "label": "Watch josh pass",
-      "adUrl": "https://i.ibb.co/0jCV713j/file-00000000166081f4a6c8ae58801ecf68.gif",
-      "clickUrl": "https://your-offer.com",
+      "label": "Sponsored",
+      "adUrls": [
+        "https://i.ibb.co/0jCV713j/file-00000000166081f4a6c8ae58801ecf68.gif",
+        "https://your-cdn.com/hl-ad-2.gif",
+        "https://your-cdn.com/hl-ad-3.gif"
+      ],
+      "clickUrls": [
+        "https://offer1.com",
+        "https://offer2.com",
+        "https://offer3.com"
+      ],
       "heightDp": 160,
-      "capSeconds": 60
+      "capSeconds": 60,
+      "rotationSeconds": 30
     },
     "tips": {
       "enabled": true,
       "label": "Sponsored",
-      "adUrl": "https://your-cdn.com/tips-ad.gif",
-      "clickUrl": "https://your-offer.com",
+      "adUrls": [
+        "https://your-cdn.com/tips-ad-1.gif",
+        "https://your-cdn.com/tips-ad-2.gif"
+      ],
+      "clickUrls": [
+        "https://offer1.com",
+        "https://offer2.com"
+      ],
       "heightDp": 160,
-      "capSeconds": 60
+      "capSeconds": 60,
+      "rotationSeconds": 30
     }
   }
 }
