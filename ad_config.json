@@ -6,8 +6,8 @@
       "label": "Sponsored",
       "adUrls": [
         "https://i.ibb.co/0jCV713j/file-00000000166081f4a6c8ae58801ecf68.gif",
-        "https://your-cdn.com/hl-ad-2.gif",
-        "https://your-cdn.com/hl-ad-3.gif"
+        "https://i.ibb.co/4RZZXtxp/4bad8c76f922201-file-00000000d1f082438b214adc3697bd8d-speed-1-25.gif",
+        "https://i.ibb.co/bjnRNvbZ/8de3e7fee54824f-file-000000003c4881f48ae2c7cdbe4476bb-speed-2.gif"
       ],
       "clickUrls": [
         "https://offer1.com",
@@ -22,8 +22,8 @@
       "enabled": true,
       "label": "Sponsored",
       "adUrls": [
-        "https://your-cdn.com/tips-ad-1.gif",
-        "https://your-cdn.com/tips-ad-2.gif"
+        "https://i.ibb.co/bjnRNvbZ/8de3e7fee54824f-file-000000003c4881f48ae2c7cdbe4476bb-speed-2.gif",
+        "https://i.ibb.co/0jCV713j/file-00000000166081f4a6c8ae58801ecf68.gif"
       ],
       "clickUrls": [
         "https://offer1.com",
@@ -31,7 +31,7 @@
       ],
       "heightDp": 160,
       "capSeconds": 60,
-      "rotationSeconds": 30
+      "rotationSeconds": 10
     }
   }
 }
