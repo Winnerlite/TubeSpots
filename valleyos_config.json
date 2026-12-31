@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "firstShowAfterSwitches": 3,
+  "showEverySwitches": 4,
+  "cooldownMinutes": 5,
+  "maxPerSession": 3,
+  "closeDelaySeconds": 5,
+  "ignoreTabs": ["detail"],
+  "headerTitle": "Sponsored",
+  "rotateUrls": true,
+  "urls": [
+    "https://your-offer-link-1.com",
+    "https://your-offer-link-2.com"
+  ]
+}
