@@ -1,0 +1,90 @@
+========================================================
+VALLEYOS REFERENCE NOTE (TubeSports Android App)
+​1. CHECKLIST: WHAT TO UPDATE IN YOUR PROJECT
+​[ ] ValleyOs.java
+- Replace with the full updated version (includes triggerMode,
+generalIntervalMinutes, invisible preload, 70% dim overlay,
+delayed countdown, 8s timeout, fade-in/out, and JS mute).
+​[ ] AndroidManifest.xml
+- Make sure ValleyOs uses the translucent theme so the dimmed
+app shows behind it:
+android:theme="@android:style/Theme.Translucent.NoTitleBar"
+​[ ] Main Activity (e.g., SpreadActivity)
+- Call ValleyOs.startGeneralTimer(this); inside onResume()
+- Call ValleyOs.stopGeneralTimer(); inside onPause()
+(Required so "general" mode starts automatically even when
+a user stays on one screen, and pauses when they leave.)
+​[ ] valleyos_config.json (on GitHub)
+- Update with the keys below so you can control everything
+remotely without pushing an app update.
+​2. RECOMMENDED JSON CONFIG (valleyos_config.json)
+​{
+"enabled": true,
+"triggerMode": "switch",
+"generalIntervalMinutes": 8,
+"firstShowAfterSwitches": 3,
+"showEverySwitches": 5,
+"cooldownMinutes": 8,
+"maxPerSession": 3,
+"closeDelaySeconds": 5,
+"ignoreTabs": ["detail"],
+"headerTitle": "Sponsored",
+"rotateUrls": true,
+"urls": [
+"https://your-offer-link-1.com",
+"https://your-offer-link-2.com",
+"https://your-offer-link-3.com"
+]
+}
+​3. WHAT EACH JSON KEY DOES
+​enabled (true/false)
+Master on/off switch for ValleyOs.
+​triggerMode ("switch" or "general")
+"switch"  = Only fires when switching tabs/pages (respects ignoreTabs).
+"general" = Fires on a timer even if the user stays on the same page.
+​generalIntervalMinutes (number, e.g., 8)
+How often "general" mode tries to open an ad (in minutes).
+​firstShowAfterSwitches (number, e.g., 3)
+In "switch" mode, how many tab switches before the first ad shows.
+​showEverySwitches (number, e.g., 5)
+In "switch" mode, how many tab switches between ads after the first.
+​cooldownMinutes (number, e.g., 8)
+Minimum wait time between any two ads. Keep this at 8-10+ to
+soften repeat-hit / IP-based human verification checks.
+​maxPerSession (number, e.g., 3)
+Hard cap on ads shown in a single app session.
+​closeDelaySeconds (number, e.g., 5)
+Countdown before the X close button unlocks. The timer only
+starts ticking AFTER the ad actually fades into view.
+​ignoreTabs (array, e.g., ["detail"])
+Tab/screen names where "switch" mode will NOT trigger or count taps.
+​headerTitle (string, e.g., "Sponsored")
+Title shown at the top of the ValleyOs overlay.
+​rotateUrls (true/false)
+true  = Cycles through urls in order.
+false = Picks a random URL each time.
+​urls (array of https:// links)
+Using 2-3+ links helps prevent hitting the same URL back-to-back.
+​4. HOW VALLEYOS WORKS UNDER THE HOOD
+​Invisible Preload:
+The overlay starts at alpha(0f) while loading in the background,
+then smoothly fades in over 300ms when onPageFinished fires.
+If a page errors or takes longer than 8 seconds, it fails silently
+and calls finish() so the user is never stuck.
+​Dimmed Backdrop:
+Uses #B3000000 (70% black) with padding around the edges.
+(Lighter: #80000000 = 50% | Darker: #CC000000 = 80%)
+​Automatic Mute:
+Injects JavaScript in onPageStarted and onPageFinished to mute
+all <video> and <audio> tags (including dynamically added ones).
+Videos can still autoplay silently.
+​Privacy & Fresh Sessions:
+Wipes cookies, WebStorage, cache, history, and form data before
+loading and on destroy so every open behaves like a fresh browser.
+Strips X-Requested-With (hides package name) and removes "; wv"
+from the User-Agent. Note: calling setUserAgentString disables
+Sec-CH-UA Client Hints headers.
+​Country / IP Behavior:
+ValleyOs does not send GPS/country directly, and the JSON cannot
+spoof a user's country. Receiving sites see the user's real IP
+address (plus browser language and time zone).
