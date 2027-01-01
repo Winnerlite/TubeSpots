@@ -78,13 +78,4 @@ Uses #B3000000 (70% black) with padding around the edges.
 Injects JavaScript in onPageStarted and onPageFinished to mute
 all <video> and <audio> tags (including dynamically added ones).
 Videos can still autoplay silently.
-​Privacy & Fresh Sessions:
-Wipes cookies, WebStorage, cache, history, and form data before
-loading and on destroy so every open behaves like a fresh browser.
-Strips X-Requested-With (hides package name) and removes "; wv"
-from the User-Agent. Note: calling setUserAgentString disables
-Sec-CH-UA Client Hints headers.
-​Country / IP Behavior:
-ValleyOs does not send GPS/country directly, and the JSON cannot
-spoof a user's country. Receiving sites see the user's real IP
-address (plus browser language and time zone).
+​
