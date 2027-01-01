@@ -2,7 +2,7 @@
   "enabled": true,
   "firstShowAfterSwitches": 3,
   "showEverySwitches": 4,
-  "cooldownMinutes": 5,
+  "cooldownMinutes": 1,
   "maxPerSession": 3,
   "closeDelaySeconds": 5,
   "ignoreTabs": ["detail"],
