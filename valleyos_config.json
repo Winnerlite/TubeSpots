@@ -1,18 +1,18 @@
 {
   "enabled": true,
   "triggerMode": "switch",
-  "generalIntervalMinutes": 8,
-  "firstShowAfterSwitches": 3,
-  "showEverySwitches": 3,
-  "cooldownMinutes": 2,
-  "maxPerSession": 10,
-  "closeDelaySeconds": 5,
+  "generalIntervalMinutes": 20,
+  "firstShowAfterSwitches": 5,
+  "showEverySwitches": 6,
+  "cooldownMinutes": 15,
+  "maxPerSession": 1,
+  "maxPerDay": 2,
+  "closeDelaySeconds": 3,
+  "clearCookiesOnLoad": false,
   "ignoreTabs": ["detail"],
   "headerTitle": "Sponsored",
   "rotateUrls": true,
   "urls": [
-    "https://animeplaypro.onrender.com/go.html?url=https%3A%2F%2Fuplcm.com%2F4%2F12531609",
-    "https://example.com"
-    
+    "https://animeplaypro.onrender.com/go.html?url=https%3A%2F%2Fuplcm.com%2F4%2F12531609"
   ]
 }
